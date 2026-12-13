@@ -1,12 +1,25 @@
-import os, shutil
-SRC=os.path.join(os.path.dirname(os.path.abspath(__file__)),"03-ai-coworker-one-liner.txt")
+"""AI coworker one-liner sprint entry."""
+import os
+
+LINE = (
+    "My AI coworker never sleeps, never eats, and still somehow leaves "
+    "the hardest part of every task in my inbox."
+)
+OUTPUT_DIR = "/output"
+OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
+
+
+def write_entry():
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(OUTPUT_FILE, "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+    return OUTPUT_FILE
+
+
 def main():
-    out="/output/entry.txt"
-    try:
-        os.makedirs("/output",exist_ok=True)
-    except OSError:
-        out=os.path.join("output","entry.txt"); os.makedirs("output",exist_ok=True)
-    shutil.copyfile(SRC,out)
-    print(out)
-if __name__=="__main__":
+    # v2: sprint-ready single line output.
+    print(write_entry())
+
+
+if __name__ == "__main__":
     main()
